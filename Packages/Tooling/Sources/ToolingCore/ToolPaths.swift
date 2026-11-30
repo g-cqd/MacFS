@@ -6,7 +6,6 @@ public struct ToolPaths: Sendable {
     public let dolly: String
     public let arcleak: String
     public let fcheck: String
-    public let modeler: String
     public let java: String
     public let tla2tools: String
     public let lake: String
@@ -18,7 +17,6 @@ public struct ToolPaths: Sendable {
         dolly: String,
         arcleak: String,
         fcheck: String,
-        modeler: String,
         java: String,
         tla2tools: String,
         lake: String
@@ -29,7 +27,6 @@ public struct ToolPaths: Sendable {
         self.dolly = dolly
         self.arcleak = arcleak
         self.fcheck = fcheck
-        self.modeler = modeler
         self.java = java
         self.tla2tools = tla2tools
         self.lake = lake

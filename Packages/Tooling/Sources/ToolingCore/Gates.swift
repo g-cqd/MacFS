@@ -31,11 +31,11 @@ public enum Gates {
         for analyzer in [tools.deadwood, tools.dolly, tools.arcleak] {
             steps.append(Command(analyzer, ["analyze", "--strict", "--no-cache", "--relative-to", root] + corpus))
         }
-        steps.append(Command(tools.fcheck, ["analyze", "--strict", "--no-cache", "--relative-to", root] + shipped))
-        steps.append(Command(tools.modeler, ["check", "--strict"] + shipped))
+        steps.append(Command(tools.arcleak, ["obligations", "--strict", "--no-cache", "--relative-to", root] + shipped))
+        steps.append(Command(tools.fcheck, ["check", "--strict"] + shipped))
         let models = "\(root)/docs/models"
         for type in modelledTypes {
-            steps.append(Command(tools.modeler, ["tla", "--type", type, "--output", models] + shipped))
+            steps.append(Command(tools.fcheck, ["tla", "--type", type, "--output", models] + shipped))
             steps.append(tlc(tools, "\(models)/\(type)Model"))
         }
         for specification in specifications { steps.append(tlc(tools, "\(models)/\(specification)")) }

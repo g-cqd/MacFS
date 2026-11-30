@@ -95,7 +95,6 @@ import ToolingCore
             dolly: "/o",
             arcleak: "/a",
             fcheck: "/f",
-            modeler: "/m",
             java: "/j",
             tla2tools: "/t.jar",
             lake: "/k"
@@ -122,14 +121,13 @@ import ToolingCore
             dolly: "/o",
             arcleak: "/a",
             fcheck: "/f",
-            modeler: "/m",
             java: "/j",
             tla2tools: "/t.jar",
             lake: "/k"
         )
         let plan = Gates.plan(root: Self.root, tools: tools)
         let used = Set(plan.steps.map(\.executable))
-        #expect(used == ["/s", "/l", "/d", "/o", "/a", "/f", "/m", "/j", "/k"])
+        #expect(used == ["/s", "/l", "/d", "/o", "/a", "/f", "/j", "/k"])
         #expect(plan.steps.contains(Command("/k", ["-d", "/repo/Proofs", "build"])), "the Lean proofs are a gate")
         // The pre-commit hook lints manifests, benchmarks and plugins; a gate that skips them lets a commit be blocked.
         let format = plan.steps.first { $0.executable == "/s" }?.arguments ?? []
@@ -139,9 +137,14 @@ import ToolingCore
         ] {
             #expect(format.contains("/repo/\(path)"), "format gate misses \(path)")
         }
-        for step in plan.steps where ["/d", "/o", "/a", "/f"].contains(step.executable) {
+        for step in plan.steps where ["/d", "/o", "/a"].contains(step.executable) {
             #expect(step.arguments.contains("--strict"), "\(step.executable) must fail on a warning")
         }
+        #expect(
+            plan.steps.contains {
+                $0.executable == "/f" && $0.arguments.first == "check" && $0.arguments.contains("--strict")
+            }
+        )
         #expect(
             plan.steps.contains {
                 $0.executable == "/s" && $0.arguments.contains("--strict") && $0.arguments.contains("lint")

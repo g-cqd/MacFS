@@ -54,7 +54,7 @@ import ToolingCore
     /// The repository's lock is the family's: every analyzer the gates run is pinned.
     @Test func theRepositoryLockPinsEveryGateAnalyzer() throws {
         let lock = try AnalyzerLock(contentsOf: Self.repository + "/Scripts/analyzers.lock")
-        for tool in ["deadwood", "dolly", "arcleak", "fcheck", "modeler"] { #expect(lock[tool] != nil, "\(tool)") }
+        for tool in ["deadwood", "dolly", "arcleak", "fcheck"] { #expect(lock[tool] != nil, "\(tool)") }
     }
 
     static let repository: String = {

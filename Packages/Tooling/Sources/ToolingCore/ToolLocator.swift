@@ -56,7 +56,6 @@ public struct ToolLocator: Sendable {
         let dolly = need("dolly")
         let arcleak = need("arcleak")
         let fcheck = need("fcheck")
-        let modeler = need("modeler")
         let java = need("java", pinned: [])
         let jar = need("tla2tools.jar", pinned: ["\(home)/.local/share/tla/tla2tools.jar"])
         let lake = need("lake", pinned: ["\(home)/.elan/bin/lake"])
@@ -68,7 +67,6 @@ public struct ToolLocator: Sendable {
             dolly: dolly,
             arcleak: arcleak,
             fcheck: fcheck,
-            modeler: modeler,
             java: java,
             tla2tools: jar,
             lake: lake

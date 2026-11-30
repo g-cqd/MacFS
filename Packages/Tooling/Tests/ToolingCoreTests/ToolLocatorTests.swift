@@ -33,7 +33,7 @@ import ToolingCore
         let locator = ToolLocator(environment: ["PATH": "/bin"], home: "/h", isExecutable: { $0 == "/bin/swift" })
         #expect(
             throws: ToolLocator.Missing(tools: [
-                "swiftlint", "deadwood", "dolly", "arcleak", "fcheck", "modeler", "java", "tla2tools.jar", "lake"
+                "swiftlint", "deadwood", "dolly", "arcleak", "fcheck", "java", "tla2tools.jar", "lake"
             ])
         ) {
             try locator.gatePaths()

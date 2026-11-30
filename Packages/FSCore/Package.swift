@@ -44,16 +44,16 @@ let package = Package(
     ],
     dependencies: [
         // Pinned to one revision, the one AemiRegex pins (ADR-0004).
-        .package(url: "https://github.com/Aemi-Studio/aemi.git", revision: "0bae2edb1a89bd3d931fb3122c2184cc5c368834"),
+        .package(url: "https://github.com/Aemi-Studio/aemi.git", revision: "4a09fe9f7d8a0d3d3b0b406456e842eb7064a654"),
         // The mount registry's and the agent's encoding (ADR-0015); it pins the same aemi.
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
-            revision: "fca129de94fa8a131ca2cddcbd47765c060dc467"
+            revision: "49a3d23c1811a5ca2fbe88f67b71c2e6f1c899dc"
         ),
         // The agent's commands: deadlines, process-group teardown, bounded output (ADR-0017). Exact, like the pins above.
         .package(url: "https://github.com/swiftlang/swift-subprocess.git", exact: "1.0.2"),
         // The tests' recorded fixtures: the revision AemiProtobuf pins.
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "5aa84e0eca14c344f4fc0b313dbb907dc1446b9e")
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "32d0bf127de787da81b3d606931556317dff5b1d")
     ],
     targets: [
         // The format-specific kernels (NTFS fixups, LZNT1) in arm64 assembly, with portable C versions that double as the

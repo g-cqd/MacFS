@@ -1,7 +1,7 @@
-# The g-cqd analyzers Scripts/analyzers.sh installs: tool, version, SHA-256 of the macOS arm64 archive, SHA-256 of the
-# Linux x86_64 one (github.com/g-cqd/<tool>/releases). To upgrade: change a line, run, and read the findings diff.
-arcleak 0.15.0 1b7186d90ff52a293a08ad8cbe73e939127c2e007fd5f68ba88b53329e36f724 9680abe897d0c9266843aee1c1f6457607b44aeaa3c64fe704a9137e99419503
-deadwood 0.13.0 93aaf921bda754c4e18790bd56d87ec222f592bea8ca6860d7f2d3a88f37cf19 e964ef5e1cc397059692e680c9dd12bac1546e198f5873798f251fa30d42ac69
-dolly 0.13.0 16ba43c5b58194d808fc0899853a515669484bd08fad31673719065988eb939e 70943a58683186d067f68e6ebab5233227e739ff44b0b4bc5445e7519c1b7cbc
-fcheck 0.4.0 ce39ff6b8e111d1fca314e8ef1c75a32f8469729b5f054a6d0cd3a90864f2411 17b400718f2efa6133aff065ba53916acbdd27f8a84ba265d659b00b53004008
-modeler 0.4.0 f59cadb95be3773dfcd57999dfe5a14be7387e0b9192883b85bb9eea19e48574 458d66a4c2790cad5e1387baa0ee1bee35ac014213586c664a039ca38181c3c5
+# The g-cqd analyzers `macfs-tool analyzers` installs: tool, version, SHA-256 of the macOS arm64 archive, SHA-256 of
+# the Linux x86_64 one (github.com/g-cqd/<tool>/releases). `fcheck` 0.5+ subsumed `modeler` (check/tla), and
+# `arcleak` 0.18+ subsumed obligation checks (`arcleak obligations`).
+arcleak 0.19.0 5cb4dbfab6e3cb02d922a7406743709d1ef36f17f07443a0ca6fc52255ac3fa4 0f41036dd2c2abbf0e85413b57f8e9d98af5ca502458f8d89a164a5cfc2e668c
+deadwood 0.16.7 7200e032b40f098e9f7005524a0ac5640930bab245237381f4b66d30c9c3d7e0 609d1014e17518fe33c1be200f2bd1c66d1f21c98103b681bdc229012b6db5d6
+dolly 0.14.11 ac27e5c9f20c361bc35f2c372f2d45b3710256d35945d103caa87a229bf52583 46eac3c21f1ab4217a7ed373db8ac5d0834d74a79004555f5d3a21274b88a765
+fcheck 0.6.0 a74810a42cde38329ad714c2da02d04fb5fd602009b9a511c67e5650f4188a2c ea856c0e9aa8c3491502d16bc4e569a6d92cad6fdfa12ccdf0fcfd368e792c76
