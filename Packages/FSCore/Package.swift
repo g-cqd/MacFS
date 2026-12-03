@@ -16,10 +16,11 @@ let strictSettings: [SwiftSetting] = [
 // `unsafe` and confined (ADR-0003).
 let readerSettings: [SwiftSetting] = strictSettings + [.strictMemorySafety()]
 
-let aemiKernel: Target.Dependency = .product(name: "AemiKernel", package: "aemi")
-let aemiIO: Target.Dependency = .product(name: "AemiIO", package: "aemi")
-let aemiKernels: Target.Dependency = .product(name: "AemiKernels", package: "aemi")
-let aemiTestKit: Target.Dependency = .product(name: "AemiTestKit", package: "aemi")
+let aemiKernel: Target.Dependency = .product(name: "AemiKernel", package: "Aemi")
+let aemiIO: Target.Dependency = .product(name: "AemiIO", package: "Aemi")
+let aemiKernels: Target.Dependency = .product(name: "AemiKernels", package: "Aemi")
+let aemiRuntime: Target.Dependency = .product(name: "AemiRuntime", package: "Aemi")
+let aemiTestKit: Target.Dependency = .product(name: "AemiTestKit", package: "Aemi")
 
 let package = Package(
     name: "FSCore",
@@ -43,17 +44,17 @@ let package = Package(
         .executable(name: "fsprobe", targets: ["fsprobe"])
     ],
     dependencies: [
-        // Pinned to one revision, the one AemiRegex pins (ADR-0004).
-        .package(url: "https://github.com/Aemi-Studio/aemi.git", revision: "4a09fe9f7d8a0d3d3b0b406456e842eb7064a654"),
-        // The mount registry's and the agent's encoding (ADR-0015); it pins the same aemi.
+        // Pinned to canonical g-cqd/Aemi (ADR-0004).
+        .package(url: "https://github.com/g-cqd/Aemi.git", revision: "d425abde4b44c571231c2b6552eda999e3d0ee93"),
+        // The mount registry's and the agent's encoding (ADR-0015); it pins the same Aemi.
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
-            revision: "49a3d23c1811a5ca2fbe88f67b71c2e6f1c899dc"
+            revision: "36b75117fb9b73523ab5e04929edb22e9684fd8b"
         ),
         // The agent's commands: deadlines, process-group teardown, bounded output (ADR-0017). Exact, like the pins above.
         .package(url: "https://github.com/swiftlang/swift-subprocess.git", exact: "1.0.2"),
         // The tests' recorded fixtures: the revision AemiProtobuf pins.
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "32d0bf127de787da81b3d606931556317dff5b1d")
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "b165e4572ab19f16899885cc9b7293ccf5181b53")
     ],
     targets: [
         // The format-specific kernels (NTFS fixups, LZNT1) in arm64 assembly, with portable C versions that double as the
@@ -66,7 +67,7 @@ let package = Package(
         ),
         .target(
             name: "FSCore",
-            dependencies: ["CFSKernels", aemiKernel, aemiKernels, aemiIO],
+            dependencies: ["CFSKernels", aemiKernel, aemiKernels, aemiIO, aemiRuntime],
             swiftSettings: readerSettings
         ),
         .target(name: "Btrfs", dependencies: ["FSCore", "CFSKernels", aemiKernel], swiftSettings: readerSettings),

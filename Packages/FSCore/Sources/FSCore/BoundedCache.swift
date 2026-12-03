@@ -1,17 +1,21 @@
+public import AemiRuntime
 public import Dispatch
 public import Synchronization
 
-/// A thread-safe map with a capacity. When full, inserting evicts the least recently inserted half,
-/// which is cheap and good enough for metadata blocks: a hot block is simply read again. Inlinable, so each reader's
-/// module specializes it: unspecialized, every call looks its dictionary's generic metadata up at run time, which costs
-/// more than the lookup (a hashed XFS lookup makes three).
+/// A thread-safe single-flight cache backed by `AemiRuntime.BoundedS3FIFO` (Yang et al., SOSP 2023).
+///
+/// Replaces bulk half-FIFO eviction with scan-resistant S3-FIFO (Small 10% probation + Main 90%
+/// protected + Ghost key-hash ring) so sequential filesystem extent scans do not evict hot Btrfs,
+/// ext4, NTFS, or XFS metadata blocks. Concurrent misses on the same key coalesce via `Making`.
 public final class BoundedCache<Key: Hashable & Sendable, Value: Sendable>: Sendable {
-    @usableFromInline struct State {
-        @usableFromInline var values: [Key: Value] = [:]
-        @usableFromInline var order: [Key] = []
+    @usableFromInline struct State: Sendable {
+        @usableFromInline var cache: BoundedS3FIFO<Key, Value>
         /// Keys being made: their callers wait on the maker instead of making them again.
         @usableFromInline var making: [Key: Making] = [:]
-        @usableFromInline init() {}
+
+        @usableFromInline init(capacity: Int) {
+            self.cache = BoundedS3FIFO(capacity: capacity)
+        }
     }
 
     /// One make in progress; waiters block on `done` outside the lock.
@@ -29,39 +33,29 @@ public final class BoundedCache<Key: Hashable & Sendable, Value: Sendable>: Send
     }
 
     @usableFromInline let capacity: Int
-    @usableFromInline let state: Mutex<State> = Mutex(State())
+    @usableFromInline let state: Mutex<State>
 
     public init(capacity: Int) {
         precondition(capacity > 1, "a cache needs room for at least two entries")
         self.capacity = capacity
+        self.state = Mutex(State(capacity: capacity))
     }
 
     @inlinable public subscript(key: Key) -> Value? {
-        state.withLock { $0.values[key] }
+        state.withLock { $0.cache.get(key) }
     }
 
     /// Forgets `key`'s value: a writer's, after changing what it was made from. A make already under way keeps its result for
     /// its own caller but does not cache it.
     @inlinable public func invalidate(_ key: Key) {
         state.withLock { state in
-            guard state.values.removeValue(forKey: key) != nil || state.making[key] != nil else { return }
-            state.order.removeAll { $0 == key }
+            _ = state.cache.remove(key)
             state.making[key]?.stale.store(true, ordering: .relaxed)
         }
     }
 
     @inlinable public func insert(_ value: Value, for key: Key) {
-        state.withLock { Self.insert(value, for: key, into: &$0, capacity: capacity) }
-    }
-
-    @inlinable static func insert(_ value: Value, for key: Key, into state: inout State, capacity: Int) {
-        if state.values.updateValue(value, forKey: key) != nil { return }
-        state.order.append(key)
-        if state.order.count > capacity {
-            let evicted = state.order.prefix(capacity / 2)
-            for old in evicted { state.values[old] = nil }
-            state.order.removeFirst(evicted.count)
-        }
+        state.withLock { $0.cache.set(value, forKey: key) }
     }
 
     /// The cached value, or the result of `make`, which is then cached. `make` runs outside the lock, once however many
@@ -70,7 +64,7 @@ public final class BoundedCache<Key: Hashable & Sendable, Value: Sendable>: Send
     @inlinable public func value<E: Error>(for key: Key, _ make: () throws(E) -> Value) throws(E) -> Value {
         while true {
             let claim = state.withLock { state -> Claim in
-                if let hit = state.values[key] { return .hit(hit) }
+                if let hit = state.cache.get(key) { return .hit(hit) }
                 if let making = state.making[key] { return .wait(making) }
                 let making = Making()
                 state.making[key] = making
@@ -90,7 +84,7 @@ public final class BoundedCache<Key: Hashable & Sendable, Value: Sendable>: Send
                     // Under the lock `invalidate` sets the flag under: no invalidation slips between the check and the insert.
                     state.withLock { state in
                         if !making.stale.load(ordering: .relaxed) {
-                            Self.insert(made, for: key, into: &state, capacity: capacity)
+                            state.cache.set(made, forKey: key)
                         }
                     }
                     return made
