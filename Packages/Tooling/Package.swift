@@ -28,7 +28,7 @@ let package = Package(
     dependencies: [
         .package(path: "../FSCore"),
         // Pattern matching for the repository rules: the family's own engine, pinned like Aemi is pinned.
-        .package(url: "https://github.com/g-cqd/AemiRegex.git", revision: "bf1bfe261c2d10642cfd87e2822797df45298a03")
+        .package(url: "https://github.com/g-cqd/AemiRegex.git", revision: "c8ceb2a773b212d49fd97701f995ee05c39c5034")
     ],
     targets: [
         .target(
