@@ -1,12 +1,13 @@
 {
-  "originHash" : "ba556cd3d264c1984c72dc88884f52eaf7b5f3960df989324bbdd6dea1f3876d",
+  "originHash" : "d4975536f31306d8d06d7b76f0851a490bca5839379ecc519834f55ff570c812",
   "pins" : [
     {
       "identity" : "aemi",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Aemi.git",
       "state" : {
-        "revision" : "716ab57e9e4693ff009487351f737a7d422c6660"
+        "revision" : "716ab57e9e4693ff009487351f737a7d422c6660",
+        "version" : "0.1.0"
       }
     },
     {
@@ -14,7 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiJSON.git",
       "state" : {
-        "revision" : "cb67fc89c93e2897f8939c5c59a53aa07025f497"
+        "revision" : "a42fa56f10290019285c9417fc5522279292626e",
+        "version" : "0.1.4"
       }
     },
     {
@@ -22,7 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiProtobuf.git",
       "state" : {
-        "revision" : "2842c2e5569f2e7bb8fc0b25b4e301ad0497d55a"
+        "revision" : "d3c22c47e84c3dbfcbaccf42a74f4982f65bdbab",
+        "version" : "0.1.0"
       }
     },
     {
@@ -30,7 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiRegex.git",
       "state" : {
-        "revision" : "ae87104c775b6c468e8f283bd5e699aff7090c53"
+        "revision" : "bbf13a5cfc84f5737e142071b6c9cd2b63c32279",
+        "version" : "0.1.0"
       }
     },
     {
@@ -81,7 +85,7 @@
     {
       "identity" : "swift-system",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-system.git",
+      "location" : "https://github.com/apple/swift-system",
       "state" : {
         "revision" : "640e5755b5826f4437eaeedd366fd776737db62c",
         "version" : "1.9.0"

@@ -1,12 +1,13 @@
 {
-  "originHash" : "966f2c6cdd83bfcd58e489c9dc7dd16309b6c506985b76ff0c87c5d7e622fddb",
+  "originHash" : "07c997c6e2bceb54755b99ec88a5370c94b274abd40e75930abbbe4a65b27a9b",
   "pins" : [
     {
       "identity" : "aemi",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Aemi.git",
       "state" : {
-        "revision" : "716ab57e9e4693ff009487351f737a7d422c6660"
+        "revision" : "716ab57e9e4693ff009487351f737a7d422c6660",
+        "version" : "0.1.0"
       }
     },
     {
@@ -14,7 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiJSON.git",
       "state" : {
-        "revision" : "cb67fc89c93e2897f8939c5c59a53aa07025f497"
+        "revision" : "a42fa56f10290019285c9417fc5522279292626e",
+        "version" : "0.1.4"
       }
     },
     {
@@ -22,7 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiProtobuf.git",
       "state" : {
-        "revision" : "2842c2e5569f2e7bb8fc0b25b4e301ad0497d55a"
+        "revision" : "d3c22c47e84c3dbfcbaccf42a74f4982f65bdbab",
+        "version" : "0.1.0"
       }
     },
     {
@@ -30,7 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiRegex.git",
       "state" : {
-        "revision" : "ae87104c775b6c468e8f283bd5e699aff7090c53"
+        "revision" : "bbf13a5cfc84f5737e142071b6c9cd2b63c32279",
+        "version" : "0.1.0"
       }
     },
     {
@@ -38,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-asn1.git",
       "state" : {
-        "revision" : "97fd57437fc94cfa6b62f2b8f84c50f433534e17",
-        "version" : "1.7.5"
+        "revision" : "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+        "version" : "1.7.6"
       }
     },
     {
@@ -47,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-collections.git",
       "state" : {
-        "revision" : "88754449ab766a739610b660e117762115fabc9c",
-        "version" : "1.7.6"
+        "revision" : "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+        "version" : "1.7.7"
       }
     },
     {
@@ -81,7 +85,7 @@
     {
       "identity" : "swift-system",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-system.git",
+      "location" : "https://github.com/apple/swift-system",
       "state" : {
         "revision" : "640e5755b5826f4437eaeedd366fd776737db62c",
         "version" : "1.9.0"
