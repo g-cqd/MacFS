@@ -45,16 +45,16 @@ let package = Package(
     ],
     dependencies: [
         // Pinned to canonical g-cqd/Aemi (ADR-0004).
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.0"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.5"),
         // The mount registry's and the agent's encoding (ADR-0015); it pins the same Aemi.
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
-            from: "0.1.0"
+            from: "0.1.2"
         ),
         // The agent's commands: deadlines, process-group teardown, bounded output (ADR-0017). Exact, like the pins above.
         .package(url: "https://github.com/swiftlang/swift-subprocess.git", exact: "1.0.2"),
         // The tests' recorded fixtures: the revision AemiProtobuf pins.
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.1.4")
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.5")
     ],
     targets: [
         // The format-specific kernels (NTFS fixups, LZNT1) in arm64 assembly, with portable C versions that double as the
