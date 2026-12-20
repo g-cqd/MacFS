@@ -45,7 +45,7 @@ let package = Package(
     ],
     dependencies: [
         // Pinned to canonical g-cqd/Aemi (ADR-0004).
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.12"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.13"),
         // The mount registry's and the agent's encoding (ADR-0015); it pins the same Aemi.
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
