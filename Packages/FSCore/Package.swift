@@ -49,7 +49,7 @@ let package = Package(
         // The mount registry's and the agent's encoding (ADR-0015); it pins the same Aemi.
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
-            from: "0.1.3"
+            from: "0.1.5"
         ),
         // The agent's commands: deadlines, process-group teardown, bounded output (ADR-0017). Exact, like the pins above.
         .package(url: "https://github.com/swiftlang/swift-subprocess.git", exact: "1.0.2"),
